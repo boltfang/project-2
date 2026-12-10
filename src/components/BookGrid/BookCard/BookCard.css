@@ -1,0 +1,18 @@
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #222;
+  text-align: center;
+}
+
+.bookRating {
+  margin-top: auto;
+}
+
+.bookCard a {
+  padding: 0.4rem;
+  border: 1px solid currentColor;
+  color: inherit;
+}
