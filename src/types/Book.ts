@@ -3,4 +3,8 @@ export type Book = {
   title: string;
   author: string;
   score: number | null;
+  year?: number;
+  pages?: number;
+  hasAwards?: boolean;
+  url?: string;
 };
