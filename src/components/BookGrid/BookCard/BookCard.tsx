@@ -4,7 +4,7 @@ import type { Book } from '../../../types/Book';
 
 export default function BookCard(props: { book: Book }) {
   const book = props.book;
-  const [useIsbnCover, setUseIsbnCover] = useState(false);
+  const [coverSourceIndex, setCoverSourceIndex] = useState(0);
   const [coverUnavailable, setCoverUnavailable] = useState(false);
   let stars = '';
 
@@ -13,14 +13,20 @@ export default function BookCard(props: { book: Book }) {
     stars = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
   }
 
-  const coverUrl =
-    useIsbnCover && book.isbn
-      ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
-      : book.openLibraryId
-        ? `https://covers.openlibrary.org/b/olid/${encodeURIComponent(book.openLibraryId)}-M.jpg?default=false`
-        : book.isbn
-          ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
-          : undefined;
+  const coverUrls = [
+    `https://openbookrank.com/covers/${encodeURIComponent(book.slug)}-m.webp`,
+    ...(book.openLibraryId
+      ? [
+          `https://covers.openlibrary.org/b/olid/${encodeURIComponent(book.openLibraryId)}-M.jpg?default=false`,
+        ]
+      : []),
+    ...(book.isbn
+      ? [
+          `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`,
+        ]
+      : []),
+  ];
+  const coverUrl = coverUrls[coverSourceIndex];
 
   return (
     <article className="bookCard">
@@ -31,8 +37,8 @@ export default function BookCard(props: { book: Book }) {
             alt={`Cover of ${book.title}`}
             loading="lazy"
             onError={() => {
-              if (!useIsbnCover && book.openLibraryId && book.isbn) {
-                setUseIsbnCover(true);
+              if (coverSourceIndex + 1 < coverUrls.length) {
+                setCoverSourceIndex((index) => index + 1);
               } else {
                 setCoverUnavailable(true);
               }
