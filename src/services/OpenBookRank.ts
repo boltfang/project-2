@@ -20,6 +20,8 @@ export interface BookCatalogEntry {
   score?: number;
   categories: string[];
   url: string;
+  openLibraryId?: string;
+  isbn?: string;
 }
 
 export interface BookDetails {
@@ -79,6 +81,20 @@ function parseCatalogEntry(line: string, lineNumber: number): BookCatalogEntry {
     score: finiteNumber(value.score),
     categories: value.categories,
     url: value.url,
+    openLibraryId:
+      typeof value.openlibrary === "string" && value.openlibrary.length > 0
+        ? value.openlibrary
+        : undefined,
+    isbn:
+      (typeof value.isbn13 === "string" && value.isbn13.length > 0
+        ? value.isbn13
+        : undefined) ??
+      (Array.isArray(value.isbns)
+        ? value.isbns.find(
+            (isbn): isbn is string =>
+              typeof isbn === "string" && isbn.length > 0,
+          )
+        : undefined),
   };
 }
 
