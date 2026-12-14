@@ -3,7 +3,8 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  border: 1px solid #222;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   text-align: center;
 }
 
@@ -14,5 +15,7 @@
 .bookCard a {
   padding: 0.4rem;
   border: 1px solid currentColor;
-  color: inherit;
+  border-radius: 4px;
+  color: var(--accent);
+  text-decoration: none;
 }

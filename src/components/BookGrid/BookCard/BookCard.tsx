@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import './BookCard.css';
 import type { Book } from '../../../types/Book';
 
@@ -14,13 +13,31 @@ export default function BookCard(props: { book: Book }) {
   return (
     <article className="bookCard">
       <h3>{book.title}</h3>
-      <p>{book.author}</p>
+      <p>
+        {book.author}
+        {book.year !== undefined && ` · ${book.year}`}
+      </p>
 
-      <p className="bookRating">{book.score === null ? 'Not yet rated' : stars}</p>
+      <p className="bookRating">
+        {book.score === null
+          ? 'Not yet rated'
+          : `${stars} (${book.score.toFixed(1)}/10)`}
+      </p>
 
-      <Link to={`/books/${book.slug}`} aria-label={`View details for ${book.title}`}>
-        View Details
-      </Link>
+      {(book.pages !== undefined || book.hasAwards !== undefined) && (
+        <p>
+          {book.pages !== undefined && `${book.pages} pages`}
+          {book.pages !== undefined && book.hasAwards !== undefined && ' · '}
+          {book.hasAwards !== undefined &&
+            (book.hasAwards ? 'Has awards' : 'No recorded awards')}
+        </p>
+      )}
+
+      {book.url && (
+        <a href={book.url} target="_blank" rel="noreferrer">
+          View on BookRank
+        </a>
+      )}
     </article>
   );
 }
