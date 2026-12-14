@@ -7,4 +7,6 @@ export type Book = {
   pages?: number;
   hasAwards?: boolean;
   url?: string;
+  openLibraryId?: string;
+  isbn?: string;
 };
