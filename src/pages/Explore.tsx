@@ -246,6 +246,8 @@ export default function Explore() {
           pages: details?.pages,
           hasAwards: details?.hasAwards,
           url: book.url,
+          openLibraryId: book.openLibraryId,
+          isbn: book.isbn,
         };
       }),
     [activeDetailLoad, visibleBooks],
