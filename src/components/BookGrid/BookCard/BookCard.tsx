@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import './BookCard.css';
 import type { Book } from '../../../types/Book';
 
 export default function BookCard(props: { book: Book }) {
   const book = props.book;
+  const [useIsbnCover, setUseIsbnCover] = useState(false);
+  const [coverUnavailable, setCoverUnavailable] = useState(false);
   let stars = '';
 
   if (book.score !== null) {
@@ -10,8 +13,35 @@ export default function BookCard(props: { book: Book }) {
     stars = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
   }
 
+  const coverUrl =
+    useIsbnCover && book.isbn
+      ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
+      : book.openLibraryId
+        ? `https://covers.openlibrary.org/b/olid/${encodeURIComponent(book.openLibraryId)}-M.jpg?default=false`
+        : book.isbn
+          ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
+          : undefined;
+
   return (
     <article className="bookCard">
+      <div className="bookCover">
+        {coverUrl && !coverUnavailable ? (
+          <img
+            src={coverUrl}
+            alt={`Cover of ${book.title}`}
+            loading="lazy"
+            onError={() => {
+              if (!useIsbnCover && book.openLibraryId && book.isbn) {
+                setUseIsbnCover(true);
+              } else {
+                setCoverUnavailable(true);
+              }
+            }}
+          />
+        ) : (
+          <span className="bookCoverFallback">Cover unavailable</span>
+        )}
+      </div>
       <h3>{book.title}</h3>
       <p>
         {book.author}

@@ -8,6 +8,27 @@
   text-align: center;
 }
 
+.bookCover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.bookCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bookCoverFallback {
+  padding: 1rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
 .bookRating {
   margin-top: auto;
 }
