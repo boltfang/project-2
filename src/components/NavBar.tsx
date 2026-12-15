@@ -1,9 +1,16 @@
 import { NavLink } from "react-router";
 import { useState } from "react";
-import { Button } from "@mui/material";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+import { Button, IconButton } from "@mui/material";
 import { useAuth } from "../auth/useAuth";
 
-export default function Navbar() {
+interface NavbarProps {
+  mode: "light" | "dark";
+  onToggleTheme: () => void;
+}
+
+export default function Navbar({ mode, onToggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isAuthenticated, isLoading, user, logout } = useAuth();
 
@@ -14,16 +21,6 @@ export default function Navbar() {
       <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
         BookRank
       </NavLink>
-
-      <button
-        className="menu-toggle"
-        onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        aria-label="Toggle navigation menu"
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-      >
-        ☰
-      </button>
 
       <nav
         id="primary-navigation"
@@ -80,6 +77,29 @@ export default function Navbar() {
             </NavLink>
           ))}
       </nav>
+
+      <div className="nav-actions">
+        <IconButton
+          color="inherit"
+          aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
+          onClick={onToggleTheme}
+        >
+          {mode === "light" ? (
+            <DarkModeOutlinedIcon />
+          ) : (
+            <LightModeOutlinedIcon />
+          )}
+        </IconButton>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+        >
+          ☰
+        </button>
+      </div>
     </header>
   );
 }

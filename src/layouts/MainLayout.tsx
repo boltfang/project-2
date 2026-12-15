@@ -2,10 +2,15 @@ import { Box } from "@mui/material";
 import { Outlet } from "react-router";
 import Navbar from "../components/NavBar";
 
-export default function MainLayout() {
+interface MainLayoutProps {
+  mode: "light" | "dark";
+  onToggleTheme: () => void;
+}
+
+export default function MainLayout({ mode, onToggleTheme }: MainLayoutProps) {
   return (
     <>
-      <Navbar />
+      <Navbar mode={mode} onToggleTheme={onToggleTheme} />
       <Box component="div" sx={{ flex: 1 }}>
         <Outlet />
       </Box>
