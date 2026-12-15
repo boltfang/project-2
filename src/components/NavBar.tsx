@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 import { useState } from "react";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { Button, IconButton } from "@mui/material";
 import { useAuth } from "../auth/useAuth";
 
@@ -19,7 +20,9 @@ export default function Navbar({ mode, onToggleTheme }: NavbarProps) {
   return (
     <header className="navbar">
       <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
-        BookRank
+        <MenuBookOutlinedIcon aria-hidden="true" />
+        <span className="brand-book">Book</span>
+        <span className="brand-rank">Rank</span>
       </NavLink>
 
       <nav

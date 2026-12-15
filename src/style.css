@@ -73,10 +73,22 @@ body {
 }
 
 .navbar .navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--text-h);
   font-size: 1.25rem;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.navbar-logo svg {
+  color: var(--accent);
+}
+
+.navbar-logo .brand-rank {
+  margin-left: -6px;
+  color: var(--accent);
 }
 
 .nav-actions {
