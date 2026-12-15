@@ -6,6 +6,12 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   text-align: center;
+  transition: border-color 160ms ease;
+}
+
+.bookCard:hover,
+.bookCard:focus-within {
+  border-color: var(--accent-border);
 }
 
 .bookCard h3 {
@@ -45,4 +51,12 @@
   border-radius: 4px;
   color: var(--accent);
   text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.bookCard a:hover,
+.bookCard a:focus-visible {
+  background-color: var(--accent-bg);
 }
