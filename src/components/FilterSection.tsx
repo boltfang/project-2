@@ -68,7 +68,13 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
       variant="outlined"
       component="aside"
       aria-label="Filters"
-      sx={{ width: "20%", maxWidth: "20vw", minWidth: 0, flexShrink: 0 }}
+      sx={{
+        width: "20%",
+        maxWidth: "20vw",
+        minWidth: 0,
+        flexShrink: 0,
+        "& h3": { color: "var(--accent)" },
+      }}
     >
       <Box sx={{ p: 2 }}>
         <TextField
