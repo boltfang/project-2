@@ -22,7 +22,7 @@ import {
   type BookDetails,
 } from "../services/OpenBookRank";
 
-const BOOKS_PER_PAGE = 50;
+const BOOKS_PER_PAGE = 52;
 
 interface DetailLoadState {
   books: readonly BookCatalogEntry[];
