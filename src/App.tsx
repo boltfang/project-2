@@ -9,6 +9,7 @@ import { FavoritesProvider } from "./favorites/FavoritesContext";
 import Explore from "./pages/Explore";
 import Favorites from "./pages/Favorites";
 import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const [mode, setMode] = useState<"light" | "dark">("light");
@@ -41,6 +42,7 @@ function App() {
                 <Route path="/explore" element={<Explore />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </BrowserRouter>
