@@ -287,12 +287,8 @@ Use it through `useFavorites()`, inside a `FavoritesProvider`. Add and remove do
 
 ## Known issues
 
-These come from reading the current code and are worth fixing:
-
-1. **Stale favorites from older builds.** Earlier versions saved ISBNs instead of slugs under the same `localStorage` key. Those entries are ignored but never cleaned up. Bump `FAVORITES_KEY_PREFIX` in `favoritesStore.ts` (for example to `v3`) or clear the key in your browser to start fresh.
-2. **Leftover and empty files.** `counter.ts`, the empty `BookDetails.ts`, the empty `README.txt` (this `README.md` replaces it) and unused rules in `style.css` (`.hero`, `#next-steps`, `.counter`, etc.) can be deleted.
-3. **Theme is not persisted.** The light/dark choice resets on reload.
-4. **Slow detail filters.** Page count and award filters fetch one request per candidate book, so broad searches can take a while.
+1. **Theme is not persisted.** The light/dark choice resets on reload.
+2. **Slow detail filters.** Page count and award filters fetch one request per candidate book, so broad searches can take a while.
 
 ## Contributing
 
