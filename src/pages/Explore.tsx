@@ -22,7 +22,7 @@ import {
   type BookDetails,
 } from "../services/OpenBookRank";
 
-const BOOKS_PER_PAGE = 50;
+const BOOKS_PER_PAGE = 52;
 
 interface DetailLoadState {
   books: readonly BookCatalogEntry[];
@@ -81,6 +81,14 @@ export default function Explore() {
   const candidateBooks = useMemo(
     () =>
       catalog.filter((book) => {
+        const searchTerm = filters.search?.trim().toLocaleLowerCase();
+        if (
+          searchTerm &&
+          !book.title.toLocaleLowerCase().includes(searchTerm) &&
+          !book.author.toLocaleLowerCase().includes(searchTerm)
+        ) {
+          return false;
+        }
         if (
           filters.categories.length > 0 &&
           !book.categories.some((category) =>
@@ -113,6 +121,7 @@ export default function Explore() {
       catalog,
       filters.categories,
       filters.minRating,
+      filters.search,
       filters.yearFrom,
       filters.yearTo,
     ],
@@ -267,13 +276,6 @@ export default function Explore() {
       <Box component="main" sx={{ flex: 1, minWidth: 0 }}>
         <Typography variant="h4" component="h1" sx={{ mb: 1 }}>
           Books
-        </Typography>
-        <Typography variant="body2" sx={{ mb: 2 }}>
-          Data from{" "}
-          <a href="https://openbookrank.com/en/open-data" target="_blank" rel="noreferrer">
-            BookRank
-          </a>{" "}
-          (CC BY 4.0)
         </Typography>
 
         {catalogLoading && (

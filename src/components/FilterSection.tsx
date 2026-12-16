@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
+import SearchIcon from "@mui/icons-material/Search";
 import {
   Box,
   Checkbox,
   Divider,
   FormControlLabel,
   FormGroup,
+  InputAdornment,
   Paper,
   TextField,
   Typography,
@@ -15,6 +17,7 @@ import type { Category } from "../services/OpenBookRank";
 
 export interface Filters {
   categories: string[]; // empty array = "All Books"
+  search?: string;
   yearFrom?: number;
   yearTo?: number;
   pagesFrom?: number;
@@ -65,14 +68,33 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
       variant="outlined"
       component="aside"
       aria-label="Filters"
-      sx={{ width: "20%", maxWidth: "20vw", minWidth: 0, flexShrink: 0 }}
+      sx={{
+        width: "20%",
+        maxWidth: "20vw",
+        minWidth: 0,
+        flexShrink: 0,
+        "& h3": { color: "var(--accent)" },
+      }}
     >
-      <Typography variant="h6" component="h2" sx={{ p: 2, fontWeight: 700 }}>
-        Filters
-      </Typography>
-      <Divider />
-
       <Box sx={{ p: 2 }}>
+        <TextField
+          label="Search books"
+          size="small"
+          fullWidth
+          value={filters.search ?? ""}
+          onChange={(event) => update({ search: event.target.value })}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon aria-hidden="true" />
+                </InputAdornment>
+              ),
+            },
+          }}
+          sx={{ mb: 2}}
+        />
+
         <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>
           Category
         </Typography>
