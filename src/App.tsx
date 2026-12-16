@@ -5,11 +5,12 @@ import { BrowserRouter, Routes, Route } from "react-router";
 
 import MainLayout from "./layouts/MainLayout";
 
-import Home from "./pages/Home";
-import Rankings from "./pages/Rankings";
-import Explore from "./pages/Explore";
-import Login from "./pages/Login";
 import { AuthProvider } from "./auth/AuthContext";
+import { FavoritesProvider } from "./favorites/FavoritesContext";
+
+import Explore from "./pages/Explore.tsx";
+import Favorites from "./pages/Favorites.tsx";
+import Login from "./pages/Login.tsx";
 
 function App() {
   const [mode, setMode] = useState<"light" | "dark">("light");
@@ -20,6 +21,14 @@ function App() {
   }, [mode]);
 
   return (
+    <AuthProvider>
+      <FavoritesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<MainLayout />}>
+              <Route path="/" element={<Explore />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/favorites" element={<Favorites />} />
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <AuthProvider>
@@ -44,6 +53,8 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
+      </FavoritesProvider>
+    </AuthProvider>
       </AuthProvider>
     </ThemeProvider>
   );
