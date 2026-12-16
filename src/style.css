@@ -2,6 +2,7 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
+  --navbar-bg: linear-gradient(110deg, #ffc4b8 0%, #ffaaa8 55%, #ffd0b5 100%);
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
@@ -35,6 +36,7 @@
   --text: #9ca3af;
   --text-h: #f3f4f6;
   --bg: #16171d;
+  --navbar-bg: linear-gradient(110deg, #54232b 0%, #61252c 55%, #47252f 100%);
   --border: #2e303a;
   --code-bg: #1f2028;
   --accent: #c084fc;
@@ -63,7 +65,7 @@ body {
   gap: 24px;
   padding: 12px 24px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--navbar-bg);
   text-align: left;
 }
 
