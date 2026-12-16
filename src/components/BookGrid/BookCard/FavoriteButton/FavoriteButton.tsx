@@ -10,6 +10,7 @@ type FavoriteButtonProps = {
   slug: string;
 };
 
+/** Toggles a book favorite, redirecting unauthenticated users to login. */
 export default function FavoriteButton({ slug }: FavoriteButtonProps) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();

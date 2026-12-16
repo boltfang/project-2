@@ -7,6 +7,7 @@ interface MainLayoutProps {
   onToggleTheme: () => void;
 }
 
+/** Keeps the navbar around the routed page content. */
 export default function MainLayout({ mode, onToggleTheme }: MainLayoutProps) {
   return (
     <>

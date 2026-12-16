@@ -38,12 +38,14 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [showAdditionalCategories, setShowAdditionalCategories] = useState(false);
 
+  // Load filter categories once when the sidebar mounts.
   useEffect(() => {
     getAllCategories()
       .then((data) => setCategories(data))
       .catch((err) => console.error("OpenBookRank fetch error:", err));
   }, []);
 
+  /** Applies a partial filter change and sends the complete filter state upward. */
   const update = (patch: Partial<Filters>) => {
     const next = { ...filters, ...patch };
     setFilters(next);

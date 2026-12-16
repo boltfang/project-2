@@ -49,6 +49,7 @@ function finiteNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
+/** Parses and validates one NDJSON catalogue record with a line-aware error. */
 function parseCatalogEntry(line: string, lineNumber: number): BookCatalogEntry {
   let value: unknown;
   try {
@@ -98,6 +99,7 @@ function parseCatalogEntry(line: string, lineNumber: number): BookCatalogEntry {
   };
 }
 
+/** Downloads and parses the full BookRank catalogue. */
 async function fetchBookCatalog(): Promise<BookCatalogEntry[]> {
   const response = await fetch(OPEN_BOOK_RANK_BULK_URL);
   if (!response.ok) {
@@ -113,6 +115,7 @@ async function fetchBookCatalog(): Promise<BookCatalogEntry[]> {
     .map((line, index) => parseCatalogEntry(line, index + 1));
 }
 
+/** Fetches the page-count and awards metadata for one book slug. */
 async function fetchBookDetails(slug: string): Promise<BookDetails> {
   const response = await fetch(
     `${OPEN_BOOK_RANK_API_URL}/books/${encodeURIComponent(slug)}.json`,
@@ -134,6 +137,10 @@ async function fetchBookDetails(slug: string): Promise<BookDetails> {
   };
 }
 
+/**
+ * Reuses an in-flight or completed details request; failed requests are evicted
+ * so a later attempt can retry.
+ */
 function getBookDetails(slug: string): Promise<BookDetails> {
   const cachedRequest = bookDetailsRequests.get(slug);
   if (cachedRequest) {
@@ -150,6 +157,7 @@ function getBookDetails(slug: string): Promise<BookDetails> {
   return request;
 }
 
+/** Fetches the category index used to populate the filter sidebar. */
 async function getAllCategories(): Promise<Category[]> {
   const response = await fetch(`${OPEN_BOOK_RANK_API_URL}/rankings/index.json`);
 
@@ -163,6 +171,10 @@ async function getAllCategories(): Promise<Category[]> {
   return data.categories;
 }
 
+/**
+ * Shares one catalogue request across callers and clears the cache on failure
+ * so callers can retry.
+ */
 function getBookCatalog(): Promise<BookCatalogEntry[]> {
   if (!bookCatalogRequest) {
     bookCatalogRequest = fetchBookCatalog().catch((error: unknown) => {
@@ -174,6 +186,10 @@ function getBookCatalog(): Promise<BookCatalogEntry[]> {
   return bookCatalogRequest;
 }
 
+/**
+ * Loads details in bounded batches, reporting progress and stopping between
+ * batches when the caller's signal is aborted.
+ */
 async function getBookDetailsForBooks(
   books: readonly BookCatalogEntry[],
   { signal, onProgress }: BookDetailsOptions = {},
