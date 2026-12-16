@@ -11,7 +11,7 @@ import BookGrid from "../components/BookGrid/BookGrid";
 import type { Book } from "../types/Book";
 
 import { useFavorites } from "../favorites/useFavorites";
-import { loadFavorites, normalizeSlug } from "../favorites/favoritesStore";
+import { normalizeSlug } from "../favorites/favoritesStore";
 import { useAuth } from "../auth/useAuth";
 
 import {
@@ -22,8 +22,8 @@ import {
 } from "../services/OpenBookRank";
 
 export default function Favorites() {
-  const { favorites: contextFavorites } = useFavorites();
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { favorites } = useFavorites();
+  const { isAuthenticated, isLoading } = useAuth();
 
   const [catalog, setCatalog] = useState<BookCatalogEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -34,10 +34,6 @@ export default function Favorites() {
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [detailsError, setDetailsError] = useState<string>();
 
-  const favorites = useMemo(
-  () => (user ? loadFavorites(user.id) : []),
-    [user, contextFavorites],
-  );
   // 1. Load the catalogue
   useEffect(() => {
     if (!isAuthenticated) {

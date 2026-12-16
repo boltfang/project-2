@@ -7,15 +7,15 @@ import { useFavorites } from '../../../../favorites/useFavorites';
 import './FavoriteButton.css';
 
 type FavoriteButtonProps = {
-  isbn: string;
+  slug: string;
 };
 
-export default function FavoriteButton({ isbn }: FavoriteButtonProps) {
+export default function FavoriteButton({ slug }: FavoriteButtonProps) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { isFavorite, toggleFavorite } = useFavorites();
 
-  const favorite = isAuthenticated && isFavorite(isbn);
+  const favorite = isAuthenticated && isFavorite(slug);
 
   function handleClick() {
     if (!isAuthenticated) {
@@ -23,7 +23,7 @@ export default function FavoriteButton({ isbn }: FavoriteButtonProps) {
       return;
     }
 
-    toggleFavorite(isbn);
+    toggleFavorite(slug);
   }
 
   let buttonClass = 'favoriteButton';
