@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import MainLayout from "./layouts/MainLayout";
 import { AuthProvider } from "./auth/AuthContext";
 import { FavoritesProvider } from "./favorites/FavoritesContext";
+import BookDetailsPage from "./pages/BookDetails";
 import Explore from "./pages/Explore";
 import Favorites from "./pages/Favorites";
 import Login from "./pages/Login";
@@ -39,6 +40,7 @@ function App() {
               >
                 <Route path="/" element={<Explore />} />
                 <Route path="/explore" element={<Explore />} />
+                <Route path="/books/:slug" element={<BookDetailsPage />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/login" element={<Login />} />
               </Route>

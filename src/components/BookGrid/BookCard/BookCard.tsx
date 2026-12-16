@@ -1,67 +1,21 @@
-import { useState } from 'react';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import './BookCard.css';
+import { Link, useLocation } from 'react-router';
 import type { Book } from '../../../types/Book';
-import FavoriteButton from './FavoriteButton/FavoriteButton';
+import BookCover from '../../BookCover';
+import BookRating from '../../BookRating';
+import './BookCard.css';
 
-export default function BookCard(props: { book: Book }) {
-  const book = props.book;
-  const [coverSourceIndex, setCoverSourceIndex] = useState(0);
-  const [coverUnavailable, setCoverUnavailable] = useState(false);
-  let stars = '';
-
-  if (book.score !== null) {
-    const filledStars = Math.round(book.score / 2);
-    stars = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
-  }
-
-  const coverUrls = [
-    `https://openbookrank.com/covers/${encodeURIComponent(book.slug)}-m.webp`,
-    ...(book.openLibraryId
-      ? [
-          `https://covers.openlibrary.org/b/olid/${encodeURIComponent(book.openLibraryId)}-M.jpg?default=false`,
-        ]
-      : []),
-    ...(book.isbn
-      ? [
-          `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`,
-        ]
-      : []),
-  ];
-  const coverUrl = coverUrls[coverSourceIndex];
-
+export default function BookCard({ book }: { book: Book }) {
+  const { pathname } = useLocation();
   return (
     <article className="bookCard">
-      <div className="bookCover">
-        <FavoriteButton slug={book.slug} />
-        {coverUrl && !coverUnavailable ? (
-          <img
-            src={coverUrl}
-            alt={`Cover of ${book.title}`}
-            loading="lazy"
-            onError={() => {
-              if (coverSourceIndex + 1 < coverUrls.length) {
-                setCoverSourceIndex((index) => index + 1);
-              } else {
-                setCoverUnavailable(true);
-              }
-            }}
-          />
-        ) : (
-          <MenuBookIcon className="bookCoverFallback" titleAccess="Cover unavailable" />
-        )}
-      </div>
+      <BookCover book={book} />
       <h3>{book.title}</h3>
       <p>
         {book.author}
         {book.year !== undefined && ` · ${book.year}`}
       </p>
 
-      <p className="bookRating">
-        {book.score === null
-          ? 'Not yet rated'
-          : `${stars} (${book.score.toFixed(1)}/10)`}
-      </p>
+      <BookRating score={book.score} />
 
       {(book.pages !== undefined || book.hasAwards !== undefined) && (
         <p>
@@ -72,11 +26,13 @@ export default function BookCard(props: { book: Book }) {
         </p>
       )}
 
-      {book.url && (
-        <a href={book.url} target="_blank" rel="noreferrer">
-          View on BookRank
-        </a>
-      )}
+      <Link
+        to={"/books/" + encodeURIComponent(book.slug)}
+        state={{ from: pathname }}
+        aria-label={"View Details for " + book.title}
+      >
+        View Details
+      </Link>
     </article>
   );
 }

@@ -1,0 +1,25 @@
+.bookDetails {
+  max-width: 52rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.bookDetails a {
+  color: var(--accent);
+}
+
+.bookDetails article {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: start;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.bookDetails h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: normal;
+}
