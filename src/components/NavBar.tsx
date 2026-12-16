@@ -32,27 +32,18 @@ export default function Navbar() {
       >
         <NavLink
           to="/"
-          end
-          className={({ isActive }) => (isActive ? "active" : "")}
-          onClick={closeMenu}
-        >
-          Home
-        </NavLink>
-
-        <NavLink
-          to="/rankings"
-          className={({ isActive }) => (isActive ? "active" : "")}
-          onClick={closeMenu}
-        >
-          Rankings
-        </NavLink>
-
-        <NavLink
-          to="/explore"
           className={({ isActive }) => (isActive ? "active" : "")}
           onClick={closeMenu}
         >
           Explore
+        </NavLink>
+
+        <NavLink
+          to="/favorites"
+          className={({ isActive }) => (isActive ? "active" : "")}
+          onClick={closeMenu}
+        >
+          Favorites
         </NavLink>
 
         {!isLoading &&

@@ -2,25 +2,28 @@ import { BrowserRouter, Routes, Route } from "react-router";
 
 import MainLayout from "./layouts/MainLayout";
 
-import Home from "./pages/Home";
-import Rankings from "./pages/Rankings";
-import Explore from "./pages/Explore";
-import Login from "./pages/Login";
 import { AuthProvider } from "./auth/AuthContext";
+import { FavoritesProvider } from "./favorites/FavoritesContext";
+
+import Explore from "./pages/Explore.tsx";
+import Favorites from "./pages/Favorites.tsx";
+import Login from "./pages/Login.tsx";
 
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/rankings" element={<Rankings />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/login" element={<Login />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <FavoritesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<MainLayout />}>
+              <Route path="/" element={<Explore />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/favorites" element={<Favorites />} />
+              <Route path="/login" element={<Login />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </FavoritesProvider>
     </AuthProvider>
   );
 }
