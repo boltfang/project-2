@@ -10,11 +10,13 @@ interface AuthProviderProps {
     children: ReactNode;
 }
 
+/** Provides session-backed authentication state and login/logout actions. */
 export function AuthProvider({ children }: AuthProviderProps) {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
+    // Restore a still-valid session before exposing the app as authenticated.
     useEffect(() => {
         const session = loadSession();
         setUser(session?.user ?? null);

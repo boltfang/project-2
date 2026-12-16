@@ -36,6 +36,10 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/**
+ * Loads the catalogue once, filters it client-side, and fetches book details
+ * only when page-count or award filters require them.
+ */
 export default function Explore() {
   const [filters, setFilters] = useState<Filters>({ categories: [] });
   const [catalog, setCatalog] = useState<BookCatalogEntry[]>([]);
@@ -46,6 +50,7 @@ export default function Explore() {
   const [detailRetry, setDetailRetry] = useState(0);
   const [page, setPage] = useState(1);
 
+  // Share the cached catalogue request and ignore its result after unmount.
   useEffect(() => {
     let active = true;
     setCatalogLoading(true);
@@ -78,6 +83,7 @@ export default function Explore() {
     setPage(1);
   }, []);
 
+  // Apply search and catalogue fields before any detail requests or pagination.
   const candidateBooks = useMemo(
     () =>
       catalog.filter((book) => {
@@ -132,6 +138,7 @@ export default function Explore() {
     filters.pagesTo !== undefined ||
     filters.hasAwards === true;
 
+  // Debounce detail requests while filters change, and abort stale work.
   useEffect(() => {
     if (!needsBookDetails) {
       setDetailLoad(undefined);
@@ -190,6 +197,7 @@ export default function Explore() {
     needsBookDetails &&
     (activeDetailLoad === undefined || activeDetailLoad.status === "loading");
 
+  // Apply page and award filters after the required detail data is ready.
   const matchingBooks = useMemo(() => {
     if (!needsBookDetails) {
       return candidateBooks;

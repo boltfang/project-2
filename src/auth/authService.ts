@@ -33,6 +33,10 @@ function fakeDelay(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+/**
+ * Authenticates against the local demo accounts and stores a one-day session.
+ * The delay is intentional so the UI can display its loading state.
+ */
 export async function login(credentials: LoginCredentials): Promise<Session> {
     await fakeDelay(500);
 
@@ -56,6 +60,7 @@ export async function login(credentials: LoginCredentials): Promise<Session> {
     return session;
 }
 
+/** Ends the current mock session by removing it from session storage. */
 export function logout(): void {
     clearSession();
 }

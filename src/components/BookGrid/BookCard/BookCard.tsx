@@ -4,6 +4,7 @@ import './BookCard.css';
 import type { Book } from '../../../types/Book';
 import FavoriteButton from './FavoriteButton/FavoriteButton';
 
+/** Renders a book's metadata and tries available cover sources in priority order. */
 export default function BookCard(props: { book: Book }) {
   const book = props.book;
   const [coverSourceIndex, setCoverSourceIndex] = useState(0);
@@ -15,6 +16,7 @@ export default function BookCard(props: { book: Book }) {
     stars = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
   }
 
+  // Prefer BookRank's image, then use Open Library IDs if it has no cover.
   const coverUrls = [
     `https://openbookrank.com/covers/${encodeURIComponent(book.slug)}-m.webp`,
     ...(book.openLibraryId

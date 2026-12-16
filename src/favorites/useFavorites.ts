@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { FavoritesContext } from './FavoritesContext';
 import type { FavoritesContextValue } from './FavoritesContext';
 
+/** Reads favorites state and throws when used outside the FavoritesProvider. */
 export function useFavorites(): FavoritesContextValue {
     const context = useContext(FavoritesContext);
 

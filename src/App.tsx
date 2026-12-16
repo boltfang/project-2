@@ -11,10 +11,12 @@ import Favorites from "./pages/Favorites";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
+/** Composes the app-wide theme, auth/favorites providers, and routed pages. */
 function App() {
   const [mode, setMode] = useState<"light" | "dark">("light");
   const theme = useMemo(() => createTheme({ palette: { mode } }), [mode]);
 
+  // Keep the CSS custom-property theme in sync with MUI's current palette mode.
   useEffect(() => {
     document.documentElement.dataset.theme = mode;
   }, [mode]);

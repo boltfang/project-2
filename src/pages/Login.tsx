@@ -11,12 +11,14 @@ import {
 } from "@mui/material";
 import { useAuth } from "../auth/useAuth";
 
+/** Submits credentials through auth context and redirects signed-in users. */
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { login, isAuthenticated, isLoading, errorMessage } = useAuth();
   const navigate = useNavigate();
 
+  // Keep authenticated users from remaining on the login form.
   useEffect(() => {
     if (isAuthenticated) {
       navigate("/explore", { replace: true });
