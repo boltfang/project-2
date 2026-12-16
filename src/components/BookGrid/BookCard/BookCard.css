@@ -21,6 +21,7 @@
 }
 
 .bookCover {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
@@ -35,10 +36,10 @@
   object-fit: contain;
 }
 
-.bookCoverFallback {
-  padding: 1rem;
+.bookCover .bookCoverFallback {
+  font-size: 4rem;
   color: var(--text);
-  font-size: 0.875rem;
+  opacity: 0.55;
 }
 
 .bookRating {

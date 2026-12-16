@@ -1,0 +1,24 @@
+button.favoriteButton.MuiIconButton-root {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgb(15 23 42 / 88%);
+  color: white;
+  font-size: 1.75rem;
+
+  &.loggedOut {
+    background: rgb(255 255 255 / 90%);
+    color: #334155;
+  }
+
+  &.favorite,
+  &:hover:not(.loggedOut) {
+    color: #ffd54a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #172554;
+  }
+}
