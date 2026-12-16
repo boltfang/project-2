@@ -10,11 +10,14 @@ import BookDetailsPage from "./pages/BookDetails";
 import Explore from "./pages/Explore";
 import Favorites from "./pages/Favorites";
 import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
 
+/** Composes the app-wide theme, auth/favorites providers, and routed pages. */
 function App() {
   const [mode, setMode] = useState<"light" | "dark">("light");
   const theme = useMemo(() => createTheme({ palette: { mode } }), [mode]);
 
+  // Keep the CSS custom-property theme in sync with MUI's current palette mode.
   useEffect(() => {
     document.documentElement.dataset.theme = mode;
   }, [mode]);
@@ -40,9 +43,9 @@ function App() {
               >
                 <Route path="/" element={<Explore />} />
                 <Route path="/explore" element={<Explore />} />
-                <Route path="/books/:slug" element={<BookDetailsPage />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </BrowserRouter>

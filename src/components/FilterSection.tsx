@@ -10,6 +10,7 @@ import {
   InputAdornment,
   Paper,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { getAllCategories } from "../services/OpenBookRank";
@@ -38,12 +39,14 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [showAdditionalCategories, setShowAdditionalCategories] = useState(false);
 
+  // Load filter categories once when the sidebar mounts.
   useEffect(() => {
     getAllCategories()
       .then((data) => setCategories(data))
       .catch((err) => console.error("OpenBookRank fetch error:", err));
   }, []);
 
+  /** Applies a partial filter change and sends the complete filter state upward. */
   const update = (patch: Partial<Filters>) => {
     const next = { ...filters, ...patch };
     setFilters(next);
@@ -103,6 +106,7 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
             display: "grid",
             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
             columnGap: 1,
+            "& .MuiFormControlLabel-label": { flex: 1, minWidth: 0 },
           }}
         >
           <FormControlLabel
@@ -111,6 +115,8 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
                 variant="body2"
                 sx={{
                   minWidth: 0,
+                  display: "block",
+                  width: "100%",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -133,17 +139,21 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
             <FormControlLabel
               key={cat.category}
               label={
-                <Typography
-                  variant="body2"
-                  sx={{
-                    minWidth: 0,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {cat.name}
-                </Typography>
+                <Tooltip title={cat.name} enterDelay={0} enterNextDelay={0}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      minWidth: 0,
+                      display: "block",
+                      width: "100%",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {cat.name}
+                  </Typography>
+                </Tooltip>
               }
               sx={{ m: 0, minWidth: 0, width: "100%" }}
               control={
@@ -165,23 +175,28 @@ export default function FilterSidebar({ onChange }: FilterSidebarProps) {
                 display: showAdditionalCategories ? "grid" : "none",
                 gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                 columnGap: 1,
+                "& .MuiFormControlLabel-label": { flex: 1, minWidth: 0 },
               }}
             >
               {categories.slice(VISIBLE_CATEGORY_COUNT).map((cat) => (
                 <FormControlLabel
                   key={cat.category}
                   label={
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        minWidth: 0,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {cat.name}
-                    </Typography>
+                    <Tooltip title={cat.name} enterDelay={0} enterNextDelay={0}>
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          minWidth: 0,
+                          display: "block",
+                          width: "100%",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {cat.name}
+                      </Typography>
+                    </Tooltip>
                   }
                   sx={{ m: 0, minWidth: 0, width: "100%" }}
                   control={

@@ -21,6 +21,7 @@ import {
   type BookDetails,
 } from "../services/OpenBookRank";
 
+/** Resolves the signed-in user's saved slugs to catalogue books and details. */
 export default function Favorites() {
   const { favorites } = useFavorites();
   const { isAuthenticated, isLoading } = useAuth();

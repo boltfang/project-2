@@ -22,6 +22,7 @@ interface FavoritesProviderProps {
     children: ReactNode;
 }
 
+/** Loads and exposes the signed-in user's favorites to the component tree. */
 export function FavoritesProvider({ children }: FavoritesProviderProps) {
     const { user } = useAuth();
     const [favorites, setFavorites] = useState<string[]>([]);

@@ -11,6 +11,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
+/** Renders the shared navigation, account actions, and theme toggle. */
 export default function Navbar({ mode, onToggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { isAuthenticated, isLoading, user, logout } = useAuth();
