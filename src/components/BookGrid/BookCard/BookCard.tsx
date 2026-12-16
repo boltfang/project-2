@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 import './BookCard.css';
 import type { Book } from '../../../types/Book';
+import FavoriteButton from './FavoriteButton/FavoriteButton';
 
 export default function BookCard(props: { book: Book }) {
   const book = props.book;
@@ -31,6 +33,7 @@ export default function BookCard(props: { book: Book }) {
   return (
     <article className="bookCard">
       <div className="bookCover">
+        {book.isbn && <FavoriteButton isbn={book.isbn} />}
         {coverUrl && !coverUnavailable ? (
           <img
             src={coverUrl}
@@ -45,7 +48,7 @@ export default function BookCard(props: { book: Book }) {
             }}
           />
         ) : (
-          <span className="bookCoverFallback">Cover unavailable</span>
+          <MenuBookIcon className="bookCoverFallback" titleAccess="Cover unavailable" />
         )}
       </div>
       <h3>{book.title}</h3>
