@@ -33,7 +33,7 @@ export default function BookCard(props: { book: Book }) {
   return (
     <article className="bookCard">
       <div className="bookCover">
-        {book.isbn && <FavoriteButton isbn={book.isbn} />}
+        <FavoriteButton slug={book.slug} />
         {coverUrl && !coverUnavailable ? (
           <img
             src={coverUrl}
