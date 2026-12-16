@@ -1,12 +1,12 @@
-const FAVORITES_KEY_PREFIX = "project2.favorites.";
+const FAVORITES_KEY_PREFIX = "project2.favorites.v2.";
 
 function favoritesKey(userId: string): string {
     return `${FAVORITES_KEY_PREFIX}${userId}`;
 }
 
-// cleans the ISBN by removing hyphens + spaces
-export function normalizeIsbn(isbn: string): string {
-    return isbn.replace(/[-\s]/g, '');
+// cleans the slug by removing spaces
+export function normalizeSlug(slug: string): string {
+    return slug.replace(/\s/g, '').toLowerCase();
 }
 
 // typeguard to check if set of favorites is an array of strings
@@ -30,27 +30,27 @@ export function loadFavorites(userId: string): string[] {
     }
 }
 
-// persists to local storage to survive a refresh or a new tab
-export function saveFavorites(userId: string, isbns: string[]): void {
-    localStorage.setItem(favoritesKey(userId), JSON.stringify(isbns));
+// persists to local storage
+export function saveFavorites(userId: string, slugs: string[]): void {
+    localStorage.setItem(favoritesKey(userId), JSON.stringify(slugs));
 }
 
-// PURE function that returns a new array with the new ISBN added, if it doesn't already exist in the array.
-export function addIsbn(isbns: string[], isbn: string): string[] {
-    const normalizedIsbn = normalizeIsbn(isbn);
-    if (!isbns.includes(normalizedIsbn)) {
-        // creates a new array with the new ISBN added instead of mutating the existing array. 
+// PURE function that returns a new array with the new slug added, if it doesn't already exist in the array.
+export function addSlug(slugs: string[], slug: string): string[] {
+    const normalizedSlug = normalizeSlug(slug);
+    if (!slugs.includes(normalizedSlug)) {
+        // creates a new array with the new slug added instead of mutating the existing array. 
         // Mutating the existing array would not trigger a re-render, but creating a new one will.
-        return [...isbns, normalizedIsbn];
+        return [...slugs, normalizedSlug];
     }
-    return isbns;
+    return slugs;
 }
 
-// PURE function that returns a new array with the ISBN removed, if it exists in the array.
-export function removeIsbn(isbns: string[], isbn: string): string[] {
-    const normalizedIsbn = normalizeIsbn(isbn);
-    if (isbns.includes(normalizedIsbn)) {
-        return isbns.filter(item => item !== normalizedIsbn);
+// PURE function that returns a new array with the slug removed, if it exists in the array.
+export function removeSlug(slugs: string[], slug: string): string[] {
+    const normalizedSlug = normalizeSlug(slug);
+    if (slugs.includes(normalizedSlug)) {
+        return slugs.filter(item => item !== normalizedSlug);
     }
-    return isbns;
+    return slugs;
 }

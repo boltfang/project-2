@@ -11,7 +11,7 @@ import BookGrid from "../components/BookGrid/BookGrid";
 import type { Book } from "../types/Book";
 
 import { useFavorites } from "../favorites/useFavorites";
-import { loadFavorites, normalizeIsbn } from "../favorites/favoritesStore";
+import { loadFavorites, normalizeSlug } from "../favorites/favoritesStore";
 import { useAuth } from "../auth/useAuth";
 
 import {
@@ -69,9 +69,9 @@ export default function Favorites() {
 
   // 2. Match favorites against the catalogue
   const matchingBooks = useMemo(() => {
-    const favoriteIsbns = new Set(favorites.map(normalizeIsbn));
+    const favoriteSlugs = new Set(favorites.map(normalizeSlug));
     return catalog.filter(
-      (book) => book.isbn && favoriteIsbns.has(normalizeIsbn(book.isbn)),
+      (book) => book.slug && favoriteSlugs.has(normalizeSlug(book.slug)),
     );
   }, [catalog, favorites]);
 
