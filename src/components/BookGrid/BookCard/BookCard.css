@@ -20,29 +20,7 @@
   line-height: 1.25;
 }
 
-.bookCover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  background: var(--code-bg);
-}
-
-.bookCover img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.bookCover .bookCoverFallback {
-  font-size: 4rem;
-  color: var(--text);
-  opacity: 0.55;
-}
-
-.bookRating {
+.bookCard .bookRating {
   margin-top: auto;
 }
 
