@@ -9,21 +9,25 @@ const renderCard = (overrides: Partial<Book> = {}) =>
   renderApp(<BookCard book={{ ...book, ...overrides }} />);
 
 describe("BookCard", () => {
-  it("shows the title, author, year and link", () => {
-    renderCard({ year: 1965, url: "https://example.com/dune" });
+  it("shows the title, author, year and a link to the details page", () => {
+    renderCard({ year: 1965 });
     expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
     expect(screen.getByText("Frank Herbert · 1965")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View on BookRank" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "View Details for Dune" })).toHaveAttribute(
       "href",
-      "https://example.com/dune",
+      "/books/dune",
     );
   });
 
-  it("leaves out the year, details and link when they are missing", () => {
+  it("leaves out the year, page count and awards when they are missing", () => {
     renderCard();
     expect(screen.getByText("Frank Herbert")).toBeInTheDocument();
     expect(screen.queryByText(/pages|awards/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("encodes the slug in the details link", () => {
+    renderCard({ slug: "a/b c" });
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/books/a%2Fb%20c");
   });
 
   it.each([

@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../src/App";
-import { categories, seedSession, storedFavorites } from "../helpers/fixtures";
+import { categories, seedFavorites, seedSession, storedFavorites } from "../helpers/fixtures";
 
 // Runs the real app from end to end: only the network is faked.
 const rows = [
@@ -44,6 +44,26 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("link", { name: "Back to Explore" }));
     expect(await screen.findByText("2 books match.")).toBeInTheDocument();
     expect(screen.queryByText("Page not found")).not.toBeInTheDocument();
+  });
+
+  it("opens a book's details from Explore and from Favorites, and goes back", async () => {
+    const user = userEvent.setup();
+    seedSession();
+    seedFavorites(["emma"]);
+    render(<App />);
+
+    await user.click(await screen.findByRole("link", { name: "View Details for Dune" }));
+    expect(window.location.pathname).toBe("/books/dune");
+    expect(await screen.findByText("Pages: 100")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dune" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Back to Explore" }));
+    expect(await screen.findByText("2 books match.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("link", { name: "Favorites" }));
+    await user.click(await screen.findByRole("link", { name: "View Details for Emma" }));
+    expect(await screen.findByText("by Jane Austen")).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Back to Favorites" }));
+    expect(await screen.findByRole("heading", { name: "My Favorites" })).toBeInTheDocument();
   });
 
   it("keeps the user logged in after the page is reloaded", async () => {

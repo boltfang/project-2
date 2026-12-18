@@ -43,6 +43,7 @@ function App() {
               >
                 <Route path="/" element={<Explore />} />
                 <Route path="/explore" element={<Explore />} />
+                <Route path="/books/:slug" element={<BookDetailsPage />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="*" element={<NotFound />} />
